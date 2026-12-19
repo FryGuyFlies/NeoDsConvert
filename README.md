@@ -31,3 +31,11 @@ make
 python3 scripts/sync_mame_neogeo.py --audit-only
 python3 scripts/sync_mame_neogeo.py --tag mame0295
 ```
+
+## Credits & Attribution
+
+- **Ben Ingram:** Original creator of **NeoDS** and `NeoDsConvert` for Nintendo DS (2007–2008).
+- **Yardape8000 & NightScript:** Preserved and maintained the open-source NeoDS 2.0 codebase that made community updates possible.
+- **RocketRobz & the DS-Homebrew Team:** Ongoing community maintenance of [DS-Homebrew/NeoDS](https://github.com) and the [DS-Homebrew Wiki](https://ds-homebrew.com).
+- **MAME Team:** Upstream Neo Geo driver definitions (`neodrvr.cpp`) and software list data (`hash/neogeo.xml`).
+- **Gilles Vollant & Jean-loup Gailly / Mark Adler:** `Minizip` and `zlib` archive handling libraries.
