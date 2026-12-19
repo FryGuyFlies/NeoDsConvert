@@ -1,4 +1,4 @@
-[![Build and Audit NeoDsConvert](https://github.com/badge.svg)](https://github.com)
+[![Build and Audit NeoDsConvert](https://github.com/FryGuyFlies/NeoDsConvert/actions/workflows/build.yml/badge.svg)](https://github.com/FryGuyFlies/NeoDsConvert/actions/workflows/build.yml)
 
 # NeoDsConvert (Modern MAME & Homebrew Edition)
 
