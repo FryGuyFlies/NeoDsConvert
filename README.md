@@ -12,6 +12,12 @@ Converts Neo Geo `.zip` ROM archives (plus `neogeo.zip` BIOS files) into `.neo` 
 - **Variant Filter CLI Flags:** `--primary-only`, `--no-bootlegs`, `--no-prototypes`, `--no-regional`, `--no-decrypted`, `--no-uncensored`.
 - **Zero New Prerequisites:** Compiles with standard C++ and `zlib` (`-lz`). All driver tables are pure C++ `.inc` files.
 
+## Caveats & Testing Status
+
+- **Modern MAME `.zip` Sets Mostly Untested:** While ROM definitions and fallback matching are updated through MAME 0.289+, the vast majority of modern `.zip` arcade sets have not yet been individually converted and verified on real Nintendo DS hardware or in NeoDS.
+- **Homebrew Compatibility Requires Verification:** Homebrew and aftermarket entries generated from `hash/neogeo.xml` are experimental and must be tested against current NeoDS builds. As seen with releases like *The Eye of Typhoon* (`etyphoon` / `teot`), custom mapper behavior, large ROM sizes, or unemulated Neo Geo hardware features can prevent converted `.neo` files from booting or running properly in NeoDS.
+- **Bug Reports Welcome:** If you test a modern MAME revision or homebrew `.neo` image on hardware or emulator, please open an issue with the set name, MAME version, and behavior observed.
+
 ## Building & Usage
 
 ```bash
