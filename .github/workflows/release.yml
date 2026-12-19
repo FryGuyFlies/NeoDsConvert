@@ -11,6 +11,7 @@ permissions:
 jobs:
   build-release:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - os: ubuntu-latest
@@ -25,9 +26,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install zlib (Ubuntu)
+      - name: Install build tools (Ubuntu)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
+        run: sudo apt-get update && sudo apt-get install -y zlib1g-dev zip
 
       - name: Build Unix binary (Linux/macOS)
         if: runner.os != 'Windows'
@@ -37,14 +38,16 @@ jobs:
           cp bin/NeoDsConvert README.md dist/${{ matrix.artifact }}/
           (cd dist && zip -r ../${{ matrix.artifact }}.zip ${{ matrix.artifact }})
 
-      - name: Build Windows binary (MinGW)
+      - name: Build standalone Windows binary
         if: runner.os == 'Windows'
         shell: bash
         run: |
           mkdir -p bin dist/${{ matrix.artifact }}
-          g++ -O2 -Wno-write-strings -Wno-narrowing -IMinizip -INeoDsConvert NeoDsConvert/*.cpp Minizip/unzip.c Minizip/ioapi.c -lz -o bin/NeoDsConvert.exe
+          gcc -O2 -Izlib-1.2.3 -c zlib-1.2.3/adler32.c zlib-1.2.3/compress.c zlib-1.2.3/crc32.c zlib-1.2.3/deflate.c zlib-1.2.3/gzio.c zlib-1.2.3/infback.c zlib-1.2.3/inffast.c zlib-1.2.3/inflate.c zlib-1.2.3/inftrees.c zlib-1.2.3/trees.c zlib-1.2.3/uncompr.c zlib-1.2.3/zutil.c
+          gcc -O2 -std=gnu89 -IMinizip -Izlib-1.2.3 -c Minizip/unzip.c Minizip/ioapi.c
+          g++ -O2 -static -Wno-write-strings -Wno-narrowing -IMinizip -INeoDsConvert -Izlib-1.2.3 NeoDsConvert/*.cpp *.o -o bin/NeoDsConvert.exe
           cp bin/NeoDsConvert.exe README.md dist/${{ matrix.artifact }}/
-          (cd dist && zip -r ../${{ matrix.artifact }}.zip ${{ matrix.artifact }})
+          7z a -tzip ${{ matrix.artifact }}.zip ./dist/${{ matrix.artifact }}/*
 
       - name: Upload assets to GitHub Release
         uses: softprops/action-gh-release@v2
