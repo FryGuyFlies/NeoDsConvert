@@ -1,0 +1,52 @@
+name: Release NeoDsConvert Binaries
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            artifact: NeoDsConvert-linux
+          - os: macos-latest
+            artifact: NeoDsConvert-macos
+          - os: windows-latest
+            artifact: NeoDsConvert-windows
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install zlib (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
+
+      - name: Build Unix binary (Linux/macOS)
+        if: runner.os != 'Windows'
+        run: |
+          make
+          mkdir -p dist/${{ matrix.artifact }}
+          cp bin/NeoDsConvert README.md dist/${{ matrix.artifact }}/
+          (cd dist && zip -r ../${{ matrix.artifact }}.zip ${{ matrix.artifact }})
+
+      - name: Build Windows binary (MinGW)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p bin dist/${{ matrix.artifact }}
+          g++ -O2 -Wno-write-strings -Wno-c++11-narrowing -IMinizip -INeoDsConvert NeoDsConvert/*.cpp Minizip/unzip.c Minizip/ioapi.c -lz -o bin/NeoDsConvert.exe
+          cp bin/NeoDsConvert.exe README.md dist/${{ matrix.artifact }}/
+          (cd dist && zip -r ../${{ matrix.artifact }}.zip ${{ matrix.artifact }})
+
+      - name: Upload assets to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.artifact }}.zip
