@@ -1,3 +1,5 @@
+[![Build and Audit NeoDsConvert](https://github.com)](https://github.com)
+
 # NeoDsConvert (Modern MAME & Homebrew Edition)
 
 Converts Neo Geo `.zip` ROM archives (plus `neogeo.zip` BIOS files) into `.neo` images for **NeoDS** on Nintendo DS, supporting legacy **MAME 0.118** sets alongside **MAME 0.289+** arcade sets and **MAME `hash/neogeo.xml`** homebrew releases.
