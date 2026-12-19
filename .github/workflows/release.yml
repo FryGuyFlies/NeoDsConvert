@@ -42,7 +42,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p bin dist/${{ matrix.artifact }}
-          g++ -O2 -Wno-write-strings -Wno-c++11-narrowing -IMinizip -INeoDsConvert NeoDsConvert/*.cpp Minizip/unzip.c Minizip/ioapi.c -lz -o bin/NeoDsConvert.exe
+          g++ -O2 -Wno-write-strings -Wno-narrowing -IMinizip -INeoDsConvert NeoDsConvert/*.cpp Minizip/unzip.c Minizip/ioapi.c -lz -o bin/NeoDsConvert.exe
           cp bin/NeoDsConvert.exe README.md dist/${{ matrix.artifact }}/
           (cd dist && zip -r ../${{ matrix.artifact }}.zip ${{ matrix.artifact }})
 
