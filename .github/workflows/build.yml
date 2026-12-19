@@ -1,0 +1,31 @@
+name: Build and Audit NeoDsConvert
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-audit:
+    strategy:
+      matrix:
+        os: [ ubuntu-latest, macos-latest ]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install zlib development headers (Ubuntu)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y zlib1g-dev
+
+      - name: Audit driver tables
+        run: python3 scripts/sync_mame_neogeo.py --audit-only
+
+      - name: Build NeoDsConvert
+        run: make
+
+      - name: Verify binary output
+        run: test -x bin/NeoDsConvert
